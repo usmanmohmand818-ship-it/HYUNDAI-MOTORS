@@ -1,0 +1,1087 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyundai Quantum Mobility Experience</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #05050d;
+      color: #edf0ff;
+      accent-color: #30d6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, rgba(48, 214, 255, 0.18), transparent 28%),
+                  radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 18%),
+                  linear-gradient(180deg, #04040c 0%, #070a15 42%, #05050d 100%);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" opacity="0.06"><circle cx="60" cy="60" r="20" stroke="white" stroke-opacity="0.08" fill="none" stroke-width="2"/></svg>') center / 240px 240px repeat;
+      pointer-events: none;
+      opacity: 0.24;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #a3b4ff;
+    }
+
+    .brand strong {
+      color: #fff;
+      letter-spacing: 0.36em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.97rem;
+      color: rgba(237, 240, 255, 0.68);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 200ms ease;
+    }
+
+    .nav-links a:hover {
+      color: #62d7ff;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 380px;
+      gap: 32px;
+      align-items: center;
+      padding: 36px 0 24px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 5vw, 5.75rem);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      background: linear-gradient(90deg, #b5d6ff, #30d6ff 38%, #6c9cff 62%, #e1f1ff 98%);
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy p {
+      margin: 24px 0 28px;
+      max-width: 600px;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: rgba(237, 240, 255, 0.82);
+    }
+
+    .hero-copy .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-tag {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      color: #cdd6ff;
+      font-size: 0.9rem;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 12, 22, 0.55);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 26px;
+      min-width: 180px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(48, 214, 255, 0.98), rgba(105, 93, 255, 0.96));
+      color: #080c18;
+      box-shadow: 0 24px 50px rgba(48, 214, 255, 0.18);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: #eef3ff;
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 640px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(9, 14, 28, 0.92), rgba(8, 10, 18, 0.88));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), 0 40px 120px rgba(3, 9, 20, 0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+    }
+
+    .hero-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      pointer-events: none;
+    }
+
+    .scene-glow {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background: radial-gradient(circle at 50% 30%, rgba(48,214,255,0.28), transparent 18%);
+      filter: blur(60px);
+      transform: translateZ(0);
+    }
+
+    .scene-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.24;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: translateY(12px);
+    }
+
+    .city-layer {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: contain;
+      opacity: 0.48;
+      filter: blur(0.8px);
+      pointer-events: none;
+      animation: drift 14s linear infinite;
+    }
+
+    .city-layer:nth-child(1) { background-image: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.06), transparent 14%); }
+    .city-layer:nth-child(2) { background-image: radial-gradient(circle at 20% 65%, rgba(48,214,255,0.08), transparent 10%); animation-duration: 18s; }
+    .city-layer:nth-child(3) { background-image: radial-gradient(circle at 80% 50%, rgba(99,214,255,0.08), transparent 11%); animation-duration: 20s; }
+
+    @keyframes drift {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(-16px) translateX(12px); }
+    }
+
+    .traffic-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.9;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(48,214,255,0.28) 0, transparent 7%),
+        radial-gradient(circle at 68% 35%, rgba(174,105,255,0.18) 0, transparent 6%),
+        radial-gradient(circle at 84% 70%, rgba(255,255,255,0.14) 0, transparent 5%);
+      pointer-events: none;
+    }
+
+    .traffic-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #58e1ff, #80b4ff);
+      filter: blur(0.3px);
+      box-shadow: 0 0 20px rgba(80, 200, 255, 0.55);
+      animation: drive 8s linear infinite;
+    }
+
+    .traffic-dot:nth-child(1) { left: 12%; top: 62%; animation-delay: -1.2s; }
+    .traffic-dot:nth-child(2) { left: 38%; top: 24%; animation-delay: -2.4s; }
+    .traffic-dot:nth-child(3) { left: 74%; top: 44%; animation-delay: -0.7s; }
+    .traffic-dot:nth-child(4) { left: 54%; top: 72%; animation-delay: -3.1s; }
+
+    @keyframes drive {
+      0% { transform: scale(0.8) translateX(0) translateY(0); opacity: 0.95; }
+      50% { opacity: 0.6; }
+      100% { transform: scale(1.2) translateX(78vw) translateY(-28vh); opacity: 0; }
+    }
+
+    .hero-panel .scene-card {
+      position: absolute;
+      left: 20px;
+      bottom: 24px;
+      z-index: 3;
+      max-width: 320px;
+      background: rgba(6, 11, 21, 0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 22px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .scene-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #d0e4ff;
+    }
+
+    .scene-card p {
+      margin: 12px 0 0;
+      color: rgba(237,240,255,0.7);
+      font-size: 0.97rem;
+      line-height: 1.7;
+    }
+
+    .scene-controls {
+      position: absolute;
+      right: 20px;
+      top: 22px;
+      display: grid;
+      gap: 12px;
+      z-index: 3;
+    }
+
+    .scene-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(2, 7, 18, 0.76);
+      color: #d6e6ff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+      backdrop-filter: blur(22px);
+    }
+
+    .scene-toggle.active {
+      background: linear-gradient(135deg,rgba(48,214,255,0.18),rgba(99,147,255,0.18));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .section {
+      margin-top: 80px;
+      padding: 0 0 32px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(2rem, 2.5vw, 2.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-title span {
+      display: inline-flex;
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      color: #77c1ff;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: rgba(11, 16, 28, 0.78);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 28px 80px rgba(2, 7, 18, 0.3);
+      overflow: hidden;
+    }
+
+    .glass-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #eff4ff;
+    }
+
+    .glass-card p {
+      margin: 0;
+      color: rgba(237, 240, 255, 0.72);
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 22px;
+    }
+
+    .panel-block {
+      background: rgba(11, 18, 30, 0.9);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 28px;
+      padding: 24px;
+      backdrop-filter: blur(26px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .panel-block h3 {
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      color: #f4f7ff;
+    }
+
+    .panel-block .stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-block .stat:last-child { margin-bottom: 0; }
+
+    .panel-block .stat span:first-child {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: rgba(237,240,255,0.74);
+      font-size: 0.95rem;
+    }
+
+    .panel-block .stat strong {
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .conversation {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bubble {
+      max-width: 100%;
+      padding: 18px 20px;
+      border-radius: 24px;
+      line-height: 1.75;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+      background: rgba(8, 12, 22, 0.88);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      bottom: 12px;
+      left: 20px;
+      width: 18px;
+      height: 18px;
+      background: rgba(8,12,22,0.88);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    .bubble.ai {
+      align-self: flex-start;
+      background: linear-gradient(180deg, rgba(31, 39, 69, 0.96), rgba(8, 12, 22, 0.98));
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(180deg, rgba(14, 22, 40, 0.95), rgba(8, 12, 22, 0.98));
+      border-color: rgba(90, 154, 255, 0.18);
+    }
+
+    .bubble.user::after { left: auto; right: 20px; }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4, 8, 17, 0.9);
+      color: #f8fbff;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .input-group button {
+      border: none;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(48,214,255,0.95), rgba(102, 111, 255,0.95));
+      color: #050913;
+      padding: 16px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vision-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vision-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .vision-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(48,214,255,0.2), transparent 25%),
+                  radial-gradient(circle at bottom right, rgba(131, 88, 255, 0.18), transparent 24%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .vision-card h4,
+    .vision-card p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vision-card h4 {
+      margin: 0 0 12px;
+      color: #dcf3ff;
+      font-size: 1.02rem;
+    }
+
+    .vision-card p {
+      margin: 0;
+      color: rgba(237,240,255,0.78);
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metric-card {
+      padding: 26px;
+    }
+
+    .metric-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 16px;
+    }
+
+    .metric-value {
+      font-size: clamp(2rem, 2.5vw, 3.6rem);
+      margin: 0;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .metric-note {
+      margin-top: 12px;
+      color: rgba(237,240,255,0.72);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .future-hub {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hub-card {
+      min-height: 220px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hub-card strong {
+      display: inline-block;
+      margin-top: 16px;
+      color: #cee8ff;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .statement {
+      margin-top: 100px;
+      padding: 36px 34px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 26px;
+    }
+
+    .statement h2 {
+      margin-top: 0;
+      font-size: clamp(2.3rem, 3vw, 3.2rem);
+      line-height: 1.05;
+      color: #f6fbff;
+    }
+
+    .statement p {
+      color: rgba(237,240,255,0.79);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .statement aside {
+      background: rgba(7, 12, 22, 0.94);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 24px;
+    }
+
+    .aside-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #cce5ff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      gap: 10px;
+      padding: 18px 18px 20px;
+      border-radius: 22px;
+      background: rgba(5, 10, 19, 0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: #dceafe;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: rgba(237,240,255,0.72);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: rgba(237,240,255,0.66);
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        min-height: 560px;
+      }
+
+      .hero-side {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .statement {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard,
+      .vision-grid,
+      .future-hub {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 24px 18px 48px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-panel {
+        min-height: 520px;
+      }
+
+      .scene-controls,
+      .scene-card {
+        position: static;
+        width: 100%;
+      }
+
+      .scene-card {
+        margin-top: 14px;
+      }
+
+      .input-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#">
+        <strong>HYUNDAI</strong>
+        Quantum Mobility
+      </a>
+      <nav class="nav-links">
+        <a href="#vision">Vision</a>
+        <a href="#concierge">AI Concierge</a>
+        <a href="#dashboard">Impact</a>
+        <a href="#future">Future Hub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tags">Founder Edition • Usman Khan</span>
+        <h1>Engineering Tomorrow's Mobility Today</h1>
+        <p>Experience Hyundai's Quantum Mobility platform: an immersive future ecosystem of smart cities, autonomous networks, sustainable energy, and AI-driven ownership powered by visionary leadership.</p>
+        <div class="hero-tags">
+          <span class="hero-tag">Smart City 2030</span>
+          <span class="hero-tag">Autonomous World 2035</span>
+          <span class="hero-tag">Luxury Innovation</span>
+        </div>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#concierge">Meet Hyundai Quantum</a>
+          <a class="btn btn-secondary" href="#dashboard">Explore Impact</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="panel-block">
+          <h3>Quantum Pulse</h3>
+          <div class="stat">
+            <span>Personalized mobility score</span>
+            <strong>97.2</strong>
+          </div>
+          <div class="stat">
+            <span>Projected CO₂ savings</span>
+            <strong>1.8M t</strong>
+          </div>
+          <div class="stat">
+            <span>Future launch plans</span>
+            <strong>2030+</strong>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h3>Digital Twin Preview</h3>
+          <p>Explore a futuristic vehicle universe with interactive digital twins, instant environment switching, and AI-configured luxury experiences.</p>
+        </div>
+      </aside>
+
+      <div class="hero-panel">
+        <div class="hero-scene" id="heroScene">
+          <div class="scene-glow"></div>
+          <div class="scene-grid"></div>
+          <div class="city-layer"></div>
+          <div class="city-layer"></div>
+          <div class="city-layer"></div>
+          <div class="traffic-lines"></div>
+          <div class="traffic-dot"></div>
+          <div class="traffic-dot"></div>
+          <div class="traffic-dot"></div>
+          <div class="traffic-dot"></div>
+          <div class="scene-card">
+            <h3>Immersive Smart City</h3>
+            <p>Shift between three future environments and feel the energy of Hyundai's connected mobility ecosystem.</p>
+          </div>
+          <div class="scene-controls">
+            <button class="scene-toggle active" data-scene="earth">Earth 2026</button>
+            <button class="scene-toggle" data-scene="smart">Smart City 2030</button>
+            <button class="scene-toggle" data-scene="autonomous">Autonomous World 2035</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" class="section">
+      <div class="section-title">
+        <span>Vision of the Future</span>
+        <h2>Usman Khan's mobility manifesto for 2040</h2>
+      </div>
+      <div class="vision-grid">
+        <div class="vision-card glass-card">
+          <h4>Founder Message</h4>
+          <p>Hyundai Quantum combines design, intelligence, and sustainability to create a mobility platform where every journey is personalized, adaptive, and responsible.</p>
+        </div>
+        <div class="vision-card glass-card">
+          <h4>AI-Generated Roadmap</h4>
+          <p>From connected urban transport in 2026 to autonomous energy ecosystems by 2040, Hyundai's trajectory is shaped by human-centric innovation and global partnership.</p>
+        </div>
+        <div class="vision-card glass-card">
+          <h4>Innovation Philosophy</h4>
+          <p>Luxury meets futuristic minimalism through intelligent systems that anticipate needs, reduce carbon, and elevate every mobility experience.</p>
+        </div>
+        <div class="vision-card glass-card">
+          <h4>Sustainability Commitment</h4>
+          <p>Prioritize renewable energy, hydrogen technology, and circular design to deliver a zero-emissions ownership universe for generations to come.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="concierge" class="section">
+      <div class="section-title">
+        <span>AI Mobility Concierge</span>
+        <h2>Meet Hyundai Quantum</h2>
+      </div>
+      <div class="grid">
+        <div class="glass-card">
+          <h3>Quantum Interaction</h3>
+          <div class="conversation" id="conversation">
+            <div class="bubble ai">Hello, I am Hyundai Quantum. I recommend vehicles, plan journeys, analyze sustainability, and guide your next luxury mobility decision.</div>
+            <div class="bubble user">Show me the best EV route for a coastal family trip.</div>
+            <div class="bubble ai">For your family travel profile, I suggest the new IONIQ Horizon with adaptive range mapping, fast-charging stops, and predictive weather resilience.</div>
+          </div>
+          <div class="input-group">
+            <input id="chatInput" type="text" placeholder="Ask Hyundai Quantum something..." />
+            <button id="chatSend">Send</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3>Capabilities</h3>
+          <p>Quantum supports passenger recommendations, sustainability reports, multilingual assistance, financing guidance, predictive maintenance, and immersive vehicle simulations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-title">
+        <span>Global Impact Dashboard</span>
+        <h2>Real-time sustainability metrics</h2>
+      </div>
+      <div class="dashboard">
+        <div class="metric-card glass-card">
+          <h3>CO₂ Reduction</h3>
+          <p class="metric-value" data-target="2187000">0</p>
+          <p class="metric-note">Tons of emissions avoided through electric mobility, shared transport, and smart infrastructure.</p>
+        </div>
+        <div class="metric-card glass-card">
+          <h3>Renewable Energy</h3>
+          <p class="metric-value" data-target="84">0%</p>
+          <p class="metric-note">Global renewable energy usage across Hyundai energy systems and smart city deployments.</p>
+        </div>
+        <div class="metric-card glass-card">
+          <h3>Hydrogen Ecosystem</h3>
+          <p class="metric-value" data-target="14">0</p>
+          <p class="metric-note">Major global hydrogen initiatives launched to support logistics, fleet, and mobility infrastructure.</p>
+        </div>
+        <div class="metric-card glass-card">
+          <h3>EV Adoption</h3>
+          <p class="metric-value" data-target="63">0%</p>
+          <p class="metric-note">Percent of newly activated Hyundai vehicles using electric or hybrid powertrains.</p>
+        </div>
+        <div class="metric-card glass-card">
+          <h3>Smart City Partners</h3>
+          <p class="metric-value" data-target="32">0</p>
+          <p class="metric-note">Active smart city ecosystems collaborating with Hyundai on mobility, logistics, and renewable systems.</p>
+        </div>
+        <div class="metric-card glass-card">
+          <h3>Mobility Score</h3>
+          <p class="metric-value" data-target="92">0</p>
+          <p class="metric-note">Predicted average mobility score for leaders adopting Hyundai Quantum services.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="future" class="section">
+      <div class="section-title">
+        <span>Future Mobility Hub</span>
+        <h2>Immersive technology experiences</h2>
+      </div>
+      <div class="future-hub">
+        <div class="hub-card glass-card">
+          <h3>Autonomous Transportation</h3>
+          <p>Vehicles coordinate seamlessly with city infrastructure to deliver safer, more efficient routes in real time.</p>
+          <strong>AI-driven navigation</strong>
+        </div>
+        <div class="hub-card glass-card">
+          <h3>Flying Concepts</h3>
+          <p>Aerial mobility platforms designed for urban networks, air logistics, and premium passenger experiences.</p>
+          <strong>Vertical takeoff innovation</strong>
+        </div>
+        <div class="hub-card glass-card">
+          <h3>Hydrogen Systems</h3>
+          <p>Fuel-cell powertrains, green hydrogen hubs, and energy resilience for logistics, long-haul, and smart-grid integration.</p>
+          <strong>Zero-emission energy</strong>
+        </div>
+        <div class="hub-card glass-card">
+          <h3>AI Robotics</h3>
+          <p>Robotic service assistants, smart manufacturing, and human-centric automation for every mobility lifecycle.</p>
+          <strong>Connected robotics</strong>
+        </div>
+        <div class="hub-card glass-card">
+          <h3>Smart Logistics</h3>
+          <p>Adaptive delivery systems and autonomous logistics nodes supporting a sustainable transportation network.</p>
+          <strong>Intelligent freight flow</strong>
+        </div>
+        <div class="hub-card glass-card">
+          <h3>USMAN KHAN</h3>
+          <p>Living labs where users can glimpse future routes, digital twin experiences, and real-world mobility simulations.</p>
+          <strong>Immersive research spaces</strong>
+        </div>
+      </div>
+    </section>
+
+    <article class="statement">
+      <div>
+        <h2>Usman Khan is building the next chapter In Business.</h2>
+        <p>With Md FAZAL KHAN, the future is not only visible—it is immediately accessible through intelligent design, digital twin experiences, and a global mission to make mobility immersive, sustainable, and personal.</p>
+      </div>
+      <aside>
+        <p class="aside-title">Future Mobility Timeline</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>2026 — Intelligent City Seeding</h4>
+            <p>Launch of connected mobility pilots, EV route planning networks, and first digital twin vehicle experiences.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2030 — Smart City Integration</h4>
+            <p>Autonomous fleets, hydrogen energy corridors, and AI concierge services scale globally.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2035 — Mobility as an Ecosystem</h4>
+            <p>Vehicles, infrastructure, robotics, and renewable systems become a unified human-centric mobility universe.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2040 — Sustainable Tech Leadership</h4>
+            <p>Hyundai leads a global mobility economy fueled by AI personalization, zero-emission energy, and expansive smart city partnerships.</p>
+          </div>
+        </div>
+      </aside>
+    </article>
+
+    <footer>
+      <span>© 2026 Hyundai AI IDEAS — Vision by Usman Khan & Md Fazal Khan</span>
+      <span>Prototype experience built for futuristic storytelling and sustainability impact.</span>
+    </footer>
+  </div>
+
+  <script>
+    const sceneButtons = document.querySelectorAll('.scene-toggle');
+    const heroScene = document.getElementById('heroScene');
+    const gameState = {
+      theme: 'earth'
+    };
+
+    function setScene(scene) {
+      gameState.theme = scene;
+      sceneButtons.forEach(button => {
+        button.classList.toggle('active', button.dataset.scene === scene);
+      });
+      heroScene.dataset.scene = scene;
+      const themeMap = {
+        earth: {
+          '--glow-color': 'rgba(48,214,255,0.22)',
+          '--grid-opacity': '0.26',
+          '--dot-scale': '0.9'
+        },
+        smart: {
+          '--glow-color': 'rgba(107, 180, 255, 0.28)',
+          '--grid-opacity': '0.34',
+          '--dot-scale': '1.05'
+        },
+        autonomous: {
+          '--glow-color': 'rgba(195, 114, 255, 0.32)',
+          '--grid-opacity': '0.38',
+          '--dot-scale': '1.18'
+        }
+      };
+      const theme = themeMap[scene];
+      heroScene.style.setProperty('--glow-color', theme['--glow-color']);
+      heroScene.style.setProperty('--grid-opacity', theme['--grid-opacity']);
+      heroScene.style.setProperty('--dot-scale', theme['--dot-scale']);
+    }
+
+    sceneButtons.forEach(button => {
+      button.addEventListener('click', () => setScene(button.dataset.scene));
+    });
+
+    const conversation = document.getElementById('conversation');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    chatSend.addEventListener('click', () => {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      const userBubble = document.createElement('div');
+      userBubble.className = 'bubble user';
+      userBubble.textContent = text;
+      conversation.appendChild(userBubble);
+      chatInput.value = '';
+      setTimeout(() => {
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'bubble ai';
+        aiBubble.textContent = generateResponse(text);
+        conversation.appendChild(aiBubble);
+        aiBubble.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 550);
+      userBubble.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    chatInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        chatSend.click();
+      }
+    });
+
+    const responses = {
+      route: 'For your journey, Usman Khan & Md Fazal Khan recommends an intelligent EV route with fast charging stops, weather-aware battery management, and family-friendly rest hubs.',
+      purchase: 'I recommend the Hyundai IONIQ Horizon with premium interior packages, adaptive chassis control, and concierge financing for a seamless ownership experience.',
+      sustainability: 'Global carbon savings, renewable energy mix, and hydrogen corridor growth are all trending upward, reflecting our commitment to sustainable mobility.',
+      default: 'Hyundai Quantum is optimizing your future mobility experience. Try asking about route planning, vehicle recommendations, or sustainability impact.'
+    };
+
+    function generateResponse(message) {
+      const lower = message.toLowerCase();
+      if (lower.includes('route')) return responses.route;
+      if (lower.includes('buy') || lower.includes('purchase') || lower.includes('recommend')) return responses.purchase;
+      if (lower.includes('sustain') || lower.includes('co2') || lower.includes('carbon')) return responses.sustainability;
+      return responses.default;
+    }
+
+    const metrics = document.querySelectorAll('.metric-value');
+    const options = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.25
+    };
+
+    function animateMetric(metric) {
+      const target = Number(metric.dataset.target);
+      const duration = 1600;
+      const start = performance.now();
+      const isPercent = metric.textContent.includes('%') || metric.dataset.target < 200;
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = Math.floor(progress * target);
+        metric.textContent = isPercent ? `${value}%` : value.toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+        else if (isPercent) metric.textContent = `${target}%`;
+      }
+      requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          animateMetric(entry.target);
+          observer.unobserve(entry.target);
+        }
+      }
+    }, options);
+
+    metrics.forEach(metric => observer.observe(metric));
+
+    document.addEventListener('mousemove', event => {
+      const x = (event.clientX / window.innerWidth) * 2 - 1;
+      const y = (event.clientY / window.innerHeight) * 2 - 1;
+      heroScene.style.transform = `translateX(${x * 8}px) translateY(${y * 8}px)`;
+    });
+
+    setScene('earth');
+  </script>
+</body>
+</html>
